@@ -107,7 +107,8 @@ covariate_names <- c(
 balance |>
   transmute(
     Covariate = covariate_names[covariate],
-    Control = num(control), Ask = num(ask), Tell = num(tell), `Joint p` = num(p_value, 2)
+    Control = num(control), Ask = num(ask), Tell = num(tell),
+    `Joint p` = if_else(is.na(p_value), "--", num(p_value, 2))
   ) |>
   write_table(table_path("balance.tex"), "lrrrr", groups = c(Democrats = 8, Republicans = 8))
 

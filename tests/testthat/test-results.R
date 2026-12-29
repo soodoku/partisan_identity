@@ -41,3 +41,20 @@ test_that("manuscript macros come from the results tables", {
   expect_equal(macro("repTellAsk"), num(rep_tell_ask$estimate, 3))
   expect_equal(macro("nTotal"), "2,222")
 })
+
+test_that("weighted baselines use the same weights and observed outcomes as the model", {
+  data <- prepare_tess()
+  weighted <- read_result("effects_weighted")
+  for (i in seq_len(nrow(weighted))) {
+    row <- weighted[i, ]
+    use <- data$arm == row$reference & (row$sample == "pooled" | data$party == row$sample)
+    y <- data[[row$outcome]]
+    use <- use & !is.na(y)
+    expect_equal(row$reference_mean, sum(y[use] * data$weight[use]) / sum(data$weight[use]))
+  }
+})
+
+test_that("balance tests skip the indicator defined by the blocks", {
+  results <- read_result("balance")
+  expect_equal(is.na(results$p_value), results$covariate == "leaner")
+})

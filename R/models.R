@@ -1,9 +1,10 @@
 # Estimators. Arms were randomized with equal probability within each panel party-ID
 # category (2, 3, 5, 6), so every model conditions on that block. Standard errors are
-# HC2, estimatr's default and the Neyman variance estimator for a randomized experiment.
+# HC2, estimatr's default. With additive block effects this can differ from combining
+# the within-block Neyman variances.
 
 # The proposal's three comparisons: being asked for guesses (ask vs. control), being
-# told the truth after guessing (tell vs. ask, the information effect), and both
+# shown the correction and asked about similarity after guessing (tell vs. ask), and both
 # together (tell vs. control).
 contrasts <- tribble(
   ~contrast, ~treatment, ~reference, ~label,
@@ -41,7 +42,11 @@ arm_effects <- function(data, outcome, weighted = FALSE) {
     mutate(
       fit = map(reference, \(r) fit_arms(data, outcome, r, weighted)),
       result = map2(fit, treatment, \(f, t) tidy_term(f, paste0("arm", t))),
-      reference_mean = map_dbl(reference, \(r) mean(data[[outcome]][data$arm == r])),
+      reference_mean = map_dbl(reference, \(r) {
+        use <- data$arm == r
+        y <- data[[outcome]][use]
+        if (weighted) weighted.mean(y, data$weight[use]) else mean(y)
+      }),
       n = map2_int(treatment, reference, \(t, r) sum(data$arm %in% c(t, r)))
     ) |>
     select(-fit) |>
@@ -80,17 +85,23 @@ moderation <- function(data, outcome, moderator) {
     mutate(moderator = moderator, outcome = outcome, n = nrow(data), moderator_sd = sd(data$moderator))
 }
 
-# Mean of each pre-treatment covariate by arm, with the robust Wald test (chi-squared,
+# Mean of each covariate by arm, with the robust Wald test (chi-squared,
 # 2 df) that the two arm coefficients are jointly zero given the blocks.
 balance <- function(data, covariates) {
   covariates |>
     map(\(covariate) {
       d <- filter(data, !is.na(.data[[covariate]]))
-      fit <- estimatr::lm_robust(as.formula(paste0(covariate, " ~ arm", block_term(d))), data = d)
+      # Leaner status is constant within blocks, so there is no residual variation to test.
+      joint_p <- if (covariate == "leaner") {
+        NA_real_
+      } else {
+        fit <- estimatr::lm_robust(as.formula(paste0(covariate, " ~ arm", block_term(d))), data = d)
+        arm_wald_p(fit)
+      }
       d |>
         summarise(mean = mean(.data[[covariate]]), .by = arm) |>
         pivot_wider(names_from = arm, values_from = mean) |>
-        mutate(covariate = covariate, p_value = arm_wald_p(fit))
+        mutate(covariate = covariate, p_value = joint_p)
     }) |>
     list_rbind()
 }

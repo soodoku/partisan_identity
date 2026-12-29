@@ -22,7 +22,8 @@ args <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(args) == 2)
 write_data <- function(df, name) readr::write_csv(df, file.path("data", name), na = "")
 
-# NORC codes web skips as 98 and unanswered numeric boxes as 998; neither is an answer.
+# Categorical skip codes are valid percentages on the 0-100 numeric items.
+guess_answer <- function(x) na_if(x, 998)
 answered <- function(x) if_else(x %in% c(77, 98, 99, 998), NA, x)
 
 tess <- read_sav(args[1]) |> zap_labels()
@@ -34,7 +35,7 @@ stopifnot(nrow(tess) == 2222, !anyDuplicated(tess$CaseId))
 truth_shown <- c(A = 14, B = 30, C = 43)
 truth_shown_rep <- c(A = 37, B = 21, C = 4)
 correction_matches_guess <- function(guess, under, over, exact, truth) {
-  guess <- answered(guess)
+  guess <- guess_answer(guess)
   shown <- !is.na(guess)
   all(xor(!is.na(under), guess >= truth)[shown]) &&
     all(xor(!is.na(over), guess <= truth)[shown]) &&
@@ -64,12 +65,12 @@ tess |>
     pid7_pre = PARTYID7,
     # Ask and tell respondents gave guesses before the outcomes (Q1_*1); control
     # respondents gave them at the end (Q1_*2). Each respondent has one set.
-    guess_atheist_agnostic = answered(coalesce(Q1_D_A1, Q1_D_A2)),
-    guess_age_18_34 = answered(coalesce(Q1_D_B1, Q1_D_B2)),
-    guess_nonwhite = answered(coalesce(Q1_D_C1, Q1_D_C2)),
-    guess_evangelical = answered(coalesce(Q1_R_A1, Q1_R_A2)),
-    guess_age_65_plus = answered(coalesce(Q1_R_B1, Q1_R_B2)),
-    guess_income_250k = answered(coalesce(Q1_R_C1, Q1_R_C2)),
+    guess_atheist_agnostic = guess_answer(coalesce(Q1_D_A1, Q1_D_A2)),
+    guess_age_18_34 = guess_answer(coalesce(Q1_D_B1, Q1_D_B2)),
+    guess_nonwhite = guess_answer(coalesce(Q1_D_C1, Q1_D_C2)),
+    guess_evangelical = guess_answer(coalesce(Q1_R_A1, Q1_R_A2)),
+    guess_age_65_plus = guess_answer(coalesce(Q1_R_B1, Q1_R_B2)),
+    guess_income_250k = guess_answer(coalesce(Q1_R_C1, Q1_R_C2)),
     reaction = answered(coalesce(Q3_D, Q3_R)),
     reaction_debrief = answered(coalesce(Q3_D_2, Q3_R_2)),
     party_post = answered(Q4),

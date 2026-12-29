@@ -50,11 +50,12 @@ expressive_index <- function(criticize_upsets, meet_connected, we_not_they, poll
 add_group_membership <- function(tess) {
   tess |>
     mutate(
-      member_atheist_agnostic = as.integer(religion %in% c(9, 10)),
+      member_atheist_agnostic = as.integer(religion == 9 | religion == 10),
       member_age_18_34 = as.integer(age <= 34),
       member_nonwhite = as.integer(race_ethnicity != 1),
       member_evangelical = case_when(
         born_again == 1 ~ 1L,
+        is.na(religion) ~ NA,
         religion %in% c(1:4, 12, 14) & is.na(born_again) ~ NA,
         .default = 0L
       ),
