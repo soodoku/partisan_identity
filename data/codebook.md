@@ -2,7 +2,7 @@
 
 ## `tess_2018.csv`
 
-One row per respondent (n = 2,222) from TESS 013, fielded by NORC on AmeriSpeak, April 10–29, 2018. Codes are NORC's; `docs/questionnaire.pdf` has the wording and `docs/codebook_norc.xlsx` the original variable names. Web skips (98), refusals and unanswered number boxes (998) are blank.
+One row per respondent (n = 2,222) from TESS 013, fielded by NORC on AmeriSpeak, April 10–29, 2018. Codes are NORC's; `docs/questionnaire.pdf` has the wording and `docs/codebook_norc.xlsx` the original variable names. Categorical skips and refusals are blank. The numeric guesses use 998 for a blank and retain 77, 98 and 99 as percentages.
 
 | Column | NORC name | Contents |
 |---|---|---|

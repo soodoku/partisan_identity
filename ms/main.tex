@@ -25,7 +25,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent A leading account holds that people identify with the party whose members look like them. Americans overestimate how many of a party's supporters belong to party-stereotypical groups, so correcting those beliefs tells most partisans that their party is more like them than they thought. We ran the correction as an experiment on \nTotal{} weak and leaning partisans in a probability panel. Republicans told the true shares of evangelicals, seniors, and the rich in their party felt more attached to it than Republicans who only guessed, by \repTellAsk{} on a 0--1 scale. Democrats told the true shares of atheists, young people, and nonwhites did not move. Neither party's members changed their party identification, and the effect among Republicans was no larger for those who had overestimated more or who belonged to fewer of the stereotyped groups. The results contradict the claim that group concerns bind Democrats more than Republicans, and they give no support to the matching mechanism the group account proposes.
+\noindent A leading account holds that people identify with the party whose members look like them. Americans overestimate how many of a party's supporters belong to party-stereotypical groups, so correcting those beliefs tells most partisans that their party is more like them than they thought. We ran the correction as an experiment on \nTotal{} weak and leaning partisans in a probability panel. Republicans shown the shares of evangelicals, seniors, and the rich in their party and asked how much the party resembled them felt more attached to it than Republicans who only guessed, by \repTellAsk{} on a 0--1 scale. For Democrats, asked about atheists, young people, and nonwhites, the estimate was close to zero. We detected no change in party identification in either party and no clear evidence of a larger Republican effect for those who had overestimated more or who belonged to fewer of the stereotyped groups. The experiment cannot separate the effect of the information from that of asking about similarity.
 \end{abstract}
 
 \section{Introduction}
@@ -34,7 +34,7 @@ Why do Americans who know little about policy hold on to their parties so tightl
 
 We test the group account directly. People overestimate the share of a party's supporters who belong to groups stereotypically linked to it, such as the rich among Republicans and atheists among Democrats \citep{ahler2018}. Most partisans do not belong to these groups, so learning the true, smaller shares tells them that their party looks more like them than they thought. If people identify with the party that looks like them, the correction should strengthen identification, and it should do so most for people who overestimated most and for people outside the stereotyped groups.
 
-The correction raised Republicans' attachment to their party and left Democrats' unchanged, the reverse of the asymmetry the synthesis predicts. Neither the size of the misperception nor the respondent's own group memberships moderated the effect. Party identification on the standard seven-point scale did not move in either party.
+Showing the correction and asking about similarity raised Republicans' reported attachment relative to guessing alone. The Democratic estimate was close to zero. We found little evidence of moderation by the size of the misperception or the respondent's own group memberships, or of a change on the standard seven-point scale.
 
 \section{Design}
 
@@ -50,7 +50,7 @@ Democrats were asked about atheists or agnostics, adults aged 18 to 34, and nonw
 
 The two outcomes are an expressive partisanship index and seven-point party identification. The index averages four items about the respondent's pre-survey party, each scored from 0 to 1: how much it upsets the respondent when people criticize the party, how connected they feel when they meet its supporters, how often they say ``we'' rather than ``they'' about them, and how they feel when the party does well in polls \citep{huddy2015}. Party identification uses the standard branching questions, oriented so that 7 means a strong identifier with the pre-survey party and 1 a strong identifier with the other party. Every respondent stood at 5 or 6 before the survey.
 
-The Tell vs.\ Ask comparison isolates the information, because both arms guessed before the outcomes. Ask vs.\ Control isolates the effect of being asked to guess, and Tell vs.\ Control combines the two. All estimates are differences in means conditional on the four randomization blocks, with HC2 standard errors. We report all three comparisons for both outcomes and both parties. Holm-adjusted $p$-values correct for the 18 tests across parties, the pooled sample, and outcomes. The pre-survey covariates are balanced across arms (Table~\ref{tab:balance}).
+Both Tell and Ask respondents guessed before the outcomes. Tell vs.\ Ask estimates the joint effect of showing the correction and asking about similarity. The question itself could make group attachment salient. Ask vs.\ Control isolates the effect of being asked to guess, and Tell vs.\ Control combines the two. All estimates are differences in means conditional on the four randomization blocks, with HC2 standard errors. We report all three comparisons for both outcomes and both parties. Holm-adjusted $p$-values correct for the 18 tests across parties, the pooled sample, and outcomes. The arms look similar on the measured covariates (Table~\ref{tab:balance}).
 
 \section{Results}
 
@@ -67,14 +67,14 @@ Note: Shares are percentages of the respondent's own party. ANES 2016 shares are
 \end{minipage}
 \end{table}
 
-The correction strengthened Republicans' attachment to their party (Figure~\ref{fig:effects}, Table~\ref{tab:effects}). Republicans who saw the true shares scored \repTellAsk{} higher on the expressive index than Republicans who only guessed (95\% CI \repTellAskCI{}, $p = \repTellAskP$, Holm-adjusted $p = \repTellAskHolm$). Against a control mean of \repControlMean{}, the effect is modest. The Democratic estimate is \demTellAsk{} (\demTellAskCI{}), and the difference between the parties is \gapTellAsk{} ($p = \gapTellAskP$). Weighting to the population gives a Republican estimate of \weightedRepTellAsk{} ($p = \weightedRepTellAskP$; Table~\ref{tab:robustness}).
+Republicans reported stronger attachment in Tell than in Ask (Figure~\ref{fig:effects}, Table~\ref{tab:effects}). Republicans assigned to Tell scored \repTellAsk{} higher on the expressive index than Republicans who only guessed (95\% CI \repTellAskCI{}, $p = \repTellAskP$, Holm-adjusted $p = \repTellAskHolm$). Against a control mean of \repControlMean{}, the effect is modest. The Democratic estimate is \demTellAsk{} (\demTellAskCI{}), and the difference between the parties is \gapTellAsk{} (unadjusted $p = \gapTellAskP$). Weighting to the population gives a Republican estimate of \weightedRepTellAsk{} ($p = \weightedRepTellAskP$; Table~\ref{tab:robustness}).
 
-Part of the Republican Tell vs.\ Ask contrast comes from the ask arm. Guessing alone lowered Republicans' attachment by \repAskControl{} relative to control ($p = \repAskControlP$), and the tell arm sits \repTellControl{} above control ($p = \repTellControlP$). One possibility is that Republicans who wrote down large shares of the rich and the old came away thinking less of their party; the design cannot test it. No other comparison on the expressive index survives the Holm adjustment (smallest adjusted $p = \minExpressiveHolm$).
+Part of the Republican Tell vs.\ Ask contrast comes from the ask arm. The estimated Ask vs.\ Control difference was \repAskControl{} ($p = \repAskControlP$), and the tell arm sits \repTellControl{} above control ($p = \repTellControlP$). One possibility is that Republicans who wrote down large shares of the rich and the old came away thinking less of their party; the design cannot test it. No other comparison on the expressive index survives the Holm adjustment (smallest adjusted $p = \minExpressiveHolm$).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{effects.pdf}
-\caption{Effects of guessing and of correction on attachment to the pre-survey party. Points are differences in means conditional on randomization blocks; bars are 95\% confidence intervals from HC2 standard errors. Expressive partisanship runs from 0 to 1; in-party identification is the seven-point scale oriented toward the pre-survey party.}
+\caption{Effects of guessing and of the correction and similarity question on attachment to the pre-survey party. Points are differences in means conditional on randomization blocks; bars are 95\% confidence intervals from HC2 standard errors. Expressive partisanship runs from 0 to 1; in-party identification is the seven-point scale oriented toward the pre-survey party.}
 \label{fig:effects}
 \end{figure}
 
@@ -85,22 +85,22 @@ Part of the Republican Tell vs.\ Ask contrast comes from the ask arm. Guessing a
 {\TableStyle\adjustbox{max width=\linewidth}{\input{../tabs/effects.tex}}}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Note: Differences in means conditional on randomization blocks, with HC2 standard errors in parentheses. The last column is the Republican minus the Democratic effect from a model with arm-by-party interactions. Stars mark unadjusted $p<0.1$, $0.05$, $0.01$; the text reports Holm-adjusted $p$-values.
+Note: Differences in means conditional on randomization blocks, with HC2 standard errors in parentheses. The last column is the Republican minus the Democratic effect from a model with arm-by-party interactions. Stars mark unadjusted $p<0.1$, $0.05$, $0.01$; the Holm adjustment for the 18 main tests excludes the six party differences.
 \end{minipage}
 \end{table}
 
-Attachment moved, but identification did not. No comparison on the seven-point scale reaches conventional significance in either party (smallest $p = \minInPartyP$). Among leaners, the correction did not change how many called themselves independent rather than Democrat or Republican (smallest $p = \minUndercoverP$; Table~\ref{tab:robustness}), so it did not draw out the ``undercover'' partisans \citet{klar2016} describe.
+The evidence for a change in attachment did not extend to identification. No comparison on the seven-point scale reaches conventional significance in either party (smallest $p = \minInPartyP$). Among leaners, we found no clear change in how many called themselves independent rather than Democrat or Republican (smallest $p = \minUndercoverP$; Table~\ref{tab:robustness}), giving little evidence that Tell drew out the ``undercover'' partisans \citet{klar2016} describe.
 
-The group account also predicts who should respond: people who overestimated most, since they learn the most, and people outside the stereotyped groups, since they learn the party is like them. Neither prediction holds among Republicans (Table~\ref{tab:moderation}). Their effect is flat across the size of the misperception and across the number of stereotyped groups they belong to ($p = \repStereoInteractionP$). Among Democrats, those who overestimated more grew slightly \emph{less} attached when corrected: \demErrorInteraction{} per standard deviation of guess error (\demErrorSD{} points; $p = \demErrorInteractionP$, Holm-adjusted $p = \demErrorInteractionHolm$). This sign is the opposite of the group account's prediction.
+The group account also predicts who should respond: people who overestimated most, since they learn the most, and people outside the stereotyped groups, since they learn the party is like them. Neither prediction holds among Republicans (Table~\ref{tab:moderation}). We found little variation in the estimated effect across the size of the misperception and across the number of stereotyped groups they belong to ($p = \repStereoInteractionP$). Among Democrats, the estimated interaction with guess error was negative but imprecise: \demErrorInteraction{} per standard deviation of guess error (\demErrorSD{} points; $p = \demErrorInteractionP$, Holm-adjusted $p = \demErrorInteractionHolm$). This sign is the opposite of the group account's prediction.
 
 \begin{table}[H]
 \centering
-\caption{Moderation of the information effect (tell vs.\ ask)}
+\caption{Moderation of the joint effect (tell vs.\ ask)}
 \label{tab:moderation}
 {\TableStyle\adjustbox{max width=\linewidth}{\input{../tabs/moderation.tex}}}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Note: Each row is one regression on the ask and tell arms of the treatment, the centered moderator, their product, and randomization blocks, with HC2 standard errors. Mean guess error is the respondent's guess minus the share shown, averaged over the three groups, in percentage points. Share of stereotyped groups is the fraction of the three groups the respondent belongs to; the panel's top income bracket, \$200,000 or more, stands in for \$250,000. Interactions are per standard deviation of the moderator. Holm adjustment is over the eight interactions. Guesses in the control arm came after the outcomes, so moderation uses only the ask and tell arms.
+Note: Each row is one regression on the ask and tell arms of the treatment, the centered moderator, their product, and randomization blocks, with HC2 standard errors. Mean guess error is the respondent's guess minus the share shown, averaged over the three groups, in percentage points. Share of stereotyped groups is the fraction of the three groups the respondent belongs to; the panel's top income bracket, \$200,000 or more, stands in for \$250,000. The survey asked about being born again after the outcomes and collected missing religion responses then, so membership interactions are descriptive. Interactions are per standard deviation of the moderator. Holm adjustment is over the eight interactions. Guesses in the control arm came after the outcomes, so moderation uses only the ask and tell arms.
 \end{minipage}
 \end{table}
 
@@ -108,9 +108,9 @@ The manipulation check fits this pattern. On the correction screen, \moreLikeRep
 
 \section{Discussion}
 
-Learning that their party is less stereotypical than they believed made Republicans feel closer to it and left Democrats unmoved. If the synthesis were right that Democrats are the party of group interests and Republicans the party of ideology \citep{grossmann2016}, the result should have run the other way. The correction also failed to move party identification itself, and it worked no better for the respondents the group account says it should reach. If partisans judged their party by how much it looked like them, those respondents should have moved most.
+The estimated effect of the correction and similarity question on attachment was larger among Republicans than among Democrats. The parties faced different sets of groups, and the party difference is one of six unadjusted comparisons. If the synthesis were right that Democrats are the party of group interests and Republicans the party of ideology \citep{grossmann2016}, the result should have run the other way. We found little evidence that Tell moved party identification itself or worked better for the respondents the group account says it should reach. If partisans judged their party by how much it looked like them, those respondents should have moved most.
 
-Two features of the design limit what the null results say. The sample held weak partisans and leaners, so the results describe people whose ties could move, not strong partisans. And the correction concerned three groups per party; a party's image is built from many more. The Republican result suggests that who belongs to a party matters to how its supporters feel about it. These data do not support the group account's explanation, that it matters through the match between the respondent and the party.
+Two features of the design limit what the null results say. The sample held weak partisans and leaners, so the results describe people whose ties could move, not strong partisans. And the correction concerned three groups per party; a party's image is built from many more. We would need a correction without the similarity question to learn how much the information itself mattered. These data do not support the group account's explanation, that it matters through the match between the respondent and the party.
 
 \bibliographystyle{apsr}
 \bibliography{references}
@@ -127,7 +127,7 @@ Two features of the design limit what the null results say. The sample held weak
 {\TableStyle\adjustbox{max width=\linewidth}{\input{../tabs/balance.tex}}}
 \par\smallskip
 \begin{minipage}{0.95\linewidth}\footnotesize
-Note: Means by arm. Joint $p$ is the robust Wald test that the two arm coefficients are zero in a regression of the covariate on arm and randomization blocks.
+Note: Means by arm. Joint $p$ is the robust Wald test that the two arm coefficients are zero in a regression of the covariate on arm and randomization blocks. Leaner status is fixed within blocks. Ideology and religion could be filled in after the outcomes, and the born-again question came then.
 \end{minipage}
 \end{table}
 

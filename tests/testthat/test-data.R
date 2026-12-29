@@ -54,3 +54,13 @@ test_that("arms and blocks match the field report", {
   expect_equal(as.vector(table(tess$arm)), c(754, 717, 751))
   expect_setequal(unique(tess$pid7_pre), c(2, 3, 5, 6))
 })
+
+test_that("numeric guesses keep valid percentages that are skips on categorical items", {
+  guesses <- unlist(select(tess, starts_with("guess_")))
+  expect_equal(as.integer(table(factor(guesses, levels = c(77, 98, 99)))), c(1L, 2L, 5L))
+  expect_true(all(na.omit(guesses) %in% 0:100))
+})
+
+test_that("unknown religion leaves group membership unknown", {
+  expect_true(all(is.na(tess$stereotype_share[is.na(tess$religion)])))
+})
