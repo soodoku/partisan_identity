@@ -62,10 +62,10 @@ make check     # analysis, figures, tables, manuscript, lint, tests
 
 ## 🔗 Adjacent Repositories
 
-- [soodoku/partisan_heads_2015](https://github.com/soodoku/partisan_heads_2015) — Replication Materials for "The Partisans in our Heads" \(Ahler and Sood, 2015\)
-- [soodoku/partisan_shares](https://github.com/soodoku/partisan_shares) — Measuring perceptions of shares of groups \(Ahler and Sood 2018\), corrected and reproducible
 - [soodoku/partisan_vision](https://github.com/soodoku/partisan_vision) — Partisan Bias in Simple Visual Evaluations
+- [soodoku/partisan_typecast](https://github.com/soodoku/partisan_typecast) — Replication materials for "Typecast: A Routine Mental Shortcut Causes Party Stereotyping" \(Political Behavior, 2023\)
 - [soodoku/partisan_pareto](https://github.com/soodoku/partisan_pareto) — Pareto Partisan: Are Partisans Willing to Bite Their Purse To Spite The Main Opposing Party?
+- [soodoku/partisan_heads](https://github.com/soodoku/partisan_heads) — Replication materials for "The Parties in our Heads: Misperceptions About Party Composition and Their Consequences" \(The Journal of Politics, 2018\)
 - [soodoku/partisan_principled](https://github.com/soodoku/partisan_principled) — Two survey experiments on partisan affect, fair-minded opponents, and biased allies: research note and reproducible analysis.
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
